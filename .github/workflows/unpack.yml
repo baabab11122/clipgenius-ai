@@ -1,34 +1,33 @@
-name: zip uitpakken
+name: bestanden plaatsen
 
 on:
   push:
     branches: [main]
     paths:
-      - "*.zip"
+      - "START.txt"
 
 permissions:
   contents: write
 
 jobs:
-  unpack:
+  plaatsen:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Zip uitpakken
+      - name: Zip downloaden en uitpakken
         run: |
           set -e
-          for f in *.zip; do
-            echo "Uitpakken: $f"
-            unzip -o "$f" -d .
-          done
-          rm -f *.zip
+          curl -fsSL -o repo.zip "https://jcrdw-135-148-53-53.run.pinggy-free.link/ClipGenius-AI-GitHub.zip"
+          unzip -o repo.zip -d .
+          rm -f repo.zip
+          rm -f START.txt
           rm -f .github/workflows/unpack.yml
 
-      - name: Bestanden committen
+      - name: Committen
         run: |
           git config user.name "clipgenius-setup"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -m "Bestanden uit de zip geplaatst"
+          git diff --cached --quiet || git commit -m "Alle bestanden van ClipGenius AI geplaatst"
           git push
