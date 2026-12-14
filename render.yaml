@@ -1,0 +1,30 @@
+# Render-blueprint: GitHub-repo koppelen en Render bouwt deze Dockerfile.
+# Draait de echte app met FFmpeg op een HTTPS-adres dat je telefoon kan openen.
+services:
+  - type: web
+    name: clipgenius-ai
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: STORAGE_DIR
+        value: /data
+      - key: ACCESS_USER
+        value: clipgenius
+      - key: ACCESS_PASSWORD
+        generateValue: true
+      - key: RETENTION_HOURS
+        value: "72"
+      - key: MAX_UPLOAD_MB
+        value: "2048"
+      - key: OPENAI_API_KEY
+        sync: false
+    # Let op: op het gratis plan is de opslag tijdelijk. Wil je je projecten en
+    # clips bewaren na een herstart, kies een betaald plan en voeg dan toe:
+    # disk:
+    #   name: clipgenius-data
+    #   mountPath: /data
+    #   sizeGB: 10

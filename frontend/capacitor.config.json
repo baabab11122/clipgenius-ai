@@ -1,0 +1,8 @@
+{
+  "appId": "ai.clipgenius.app",
+  "appName": "ClipGenius AI",
+  "webDir": "out",
+  "server": {
+    "androidScheme": "https"
+  }
+}

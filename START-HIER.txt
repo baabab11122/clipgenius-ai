@@ -1,0 +1,37 @@
+ClipGenius AI — snel starten
+============================
+
+1. Pak deze map uit (dubbelklik de zip).
+2. Start de app:
+   - Windows: dubbelklik "Start ClipGenius.bat"
+     (geen Python? dubbelklik eerst "Installeer Python.bat")
+   - Mac: dubbelklik "Start ClipGenius.command"
+     (houdt macOS je tegen? rechtsklik → Open, of voer uit:
+      bash "Start ClipGenius.command")
+   - Linux: bash start.sh
+3. De eerste keer duurt het even: FFmpeg en afhankelijkheden worden eenmalig
+   opgehaald.
+4. Het venster toont een telefoonlink en een QR-code. Zet je telefoon op
+   hetzelfde wifi-netwerk en scan de QR, of typ de link in Safari/Chrome.
+5. Zet de app op je beginscherm:
+   - iPhone/iPad (Safari): Deel (⤴) → Zet op beginscherm
+   - Android (Chrome): menu (⋮) → Toevoegen aan startscherm
+6. Laat het venster open. Stoppen doe je met Ctrl+C.
+
+Nodig:
+- Python 3.10 of nieuwer: https://www.python.org/downloads/
+  (vink op Windows "Add Python to PATH" aan)
+- FFmpeg regelt de launcher zelf.
+
+Node.js is niet nodig voor normaal gebruik. Je hebt Node.js 24 alleen nodig
+voor ontwikkeling of voor het bouwen van de iOS-/Android-app.
+
+AI is optioneel: zet OPENAI_API_KEY in .env voor transcriptie, AI-ranking en
+AI-titels. Zonder sleutel werkt de app in heuristische modus met echte
+audio-/beeldanalyse.
+
+Gebruik alleen video's waarvoor je toestemming hebt. De app omzeilt geen DRM.
+Meer uitleg staat in README.md.
+
+Wil je er later een echte iOS-/Android-app van maken? Zie frontend/NATIVE.md
+voor de stappen met Capacitor, Xcode en Android Studio.

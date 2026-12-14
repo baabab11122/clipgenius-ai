@@ -1,0 +1,65 @@
+ClipGenius AI - van GitHub naar een werkende app
+===============================================
+
+BELANGRIJK
+----------
+GitHub bewaart alleen de code. GitHub kan zelf geen video's verwerken.
+De app draait op Render. Render leest dit project en start de app met
+FFmpeg. Dat gebeurt automatisch via het bestand render.yaml.
+
+Je hebt twee gratis accounts nodig: GitHub en Render.
+
+STAP 1 - GitHub
+---------------
+1. Maak een account op github.com.
+2. Kies "New repository". Geef het de naam clipgenius-ai.
+   Laat "Add a README file" UIT. Klik daarna op "Create repository".
+3. Je ziet nu een lege pagina met "uploading an existing file".
+   Klik daarop.
+4. Open deze map op je computer. Selecteer ALLE bestanden en mappen en sleep
+   ze naar het uploadvak in je browser.
+   Lukt slepen niet? Kies "choose your files" en doe het in twee rondes:
+   eerst de losse bestanden, daarna de mappen.
+5. Klik op "Commit changes". Nu staat de code op GitHub.
+
+STAP 2 - Render
+---------------
+1. Maak een account op render.com en kies "Sign in with GitHub".
+2. Klik op "New" en daarna op "Blueprint".
+3. Kies je repository clipgenius-ai en klik op "Connect" of "Apply".
+4. Render bouwt nu de app. Dat duurt ongeveer 5 tot 10 minuten.
+5. Als de status "Live" is, klik je op de link. Die ziet er zo uit:
+   https://clipgenius-ai.onrender.com
+6. Open de link op je telefoon. Zet hem op je beginscherm via
+   "Toevoegen aan startscherm" of "Zet op beginscherm".
+
+INLOGGEN
+--------
+De app vraagt eenmalig om een gebruikersnaam en wachtwoord.
+- Gebruikersnaam: clipgenius
+- Wachtwoord: open in Render je service, klik op "Environment" en kopieer
+  de waarde bij ACCESS_PASSWORD.
+
+Wil je geen wachtwoord? Verwijder in render.yaml de regels ACCESS_USER en
+ACCESS_PASSWORD en deploy opnieuw. Let op: dan kan iedereen met de link je
+app gebruiken.
+
+AI AANZETTEN (optioneel)
+------------------------
+Zonder sleutel werkt de app met echte audio- en beeldanalyse.
+Voor transcriptie en AI-titels: zet in Render bij "Environment" een variabele
+OPENAI_API_KEY met je eigen sleutel. Deploy daarna opnieuw.
+
+BEPERKINGEN VAN HET GRATIS PLAN
+-------------------------------
+- De app slaapt na een tijdje. De eerste keer laden duurt dan langer.
+- De opslag is tijdelijk. Na een herstart zijn je projecten en clips weg.
+  Download je clips dus meteen.
+- De machine heeft weinig geheugen. Korte video's werken het best.
+- Voor blijvende opslag heb je een betaald plan nodig. Zet dan de schijf aan
+  die klaarstaat in render.yaml (uitgecommentarieerd).
+
+WERKT HET NIET?
+---------------
+Open in Render het tabblad "Logs". De laatste regel met "error" zegt wat er
+mis is. Stuur die regel naar mij, dan kijk ik mee.

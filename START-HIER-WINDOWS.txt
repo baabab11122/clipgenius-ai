@@ -1,0 +1,36 @@
+ClipGenius AI op Windows
+========================
+
+1. Pak de zip uit. Rechtsklik op de zip en kies "Alles uitpakken".
+2. Open de map ClipGenius-AI.
+3. Dubbelklik "Start ClipGenius.bat".
+
+De eerste keer duurt het even. Het venster haalt FFmpeg en de benodigde
+Python-onderdelen op. Laat het venster open.
+
+Daarna zie je:
+- een link voor deze computer;
+- een link en QR-code voor je telefoon.
+
+Zet je telefoon op hetzelfde wifi-netwerk. Open de link in Safari of Chrome,
+of scan de QR-code. Kies daarna "Toevoegen aan startscherm" of
+"Zet op beginscherm".
+
+Heb je geen Python?
+-------------------
+Dubbelklik "Installeer Python.bat". Dat installeert Python 3.12 via winget.
+Daarna dubbelklik je "Start ClipGenius.bat" opnieuw.
+
+Let op:
+- Windows vraagt misschien om toegang via de firewall. Sta "Particuliere
+  netwerken" toe, anders kan je telefoon de app niet bereiken.
+- Node.js is niet nodig voor normaal gebruik.
+- YouTube-links worden op deze computer vaak geblokkeerd. Gebruik een upload
+  of een bron die geen login vraagt.
+- Stoppen doe je met Ctrl+C in het venster.
+
+AI is optioneel. Zet OPENAI_API_KEY in .env voor transcriptie en AI-titels.
+Zonder sleutel werkt de app met echte audio- en beeldanalyse.
+
+Gebruik alleen video's waarvoor je toestemming hebt. De app omzeilt geen DRM.
+Meer uitleg staat in README.md.

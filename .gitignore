@@ -1,0 +1,18 @@
+.env
+.env.local
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/storage/
+.tools/
+logs/
+node_modules/
+frontend/.next/
+frontend/out/
+*.log
+.DS_Store
+
+# native build
+frontend/.next-native
+frontend/out
