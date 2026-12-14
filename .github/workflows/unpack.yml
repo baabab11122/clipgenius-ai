@@ -1,0 +1,34 @@
+name: zip uitpakken
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip uitpakken
+        run: |
+          set -e
+          for f in *.zip; do
+            echo "Uitpakken: $f"
+            unzip -o "$f" -d .
+          done
+          rm -f *.zip
+          rm -f .github/workflows/unpack.yml
+
+      - name: Bestanden committen
+        run: |
+          git config user.name "clipgenius-setup"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Bestanden uit de zip geplaatst"
+          git push
